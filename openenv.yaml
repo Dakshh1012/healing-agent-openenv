@@ -1,0 +1,34 @@
+spec_version: 1
+name: healing_agent
+description: Distributed System Debugging Simulator for SRE incident diagnosis and remediation
+type: space
+runtime: fastapi
+app: server.app:app
+port: 8000
+action_space:
+  type: object
+  action_type:
+    type: enum
+    values:
+      - inspect_service
+      - query_logs
+      - run_diagnostic_test
+      - restart_service
+      - apply_fix
+      - do_nothing
+  fields:
+    service_name: string
+    keyword: string
+    test_name: string
+    fix_id: string
+observation_space:
+  visible_logs: list[string]
+  metrics: dict[string,float]
+  alerts: list[string]
+  previous_actions: list[string]
+  step_count: int
+max_steps: 12
+reward_range:
+  - -1.0
+  - 1.2
+
